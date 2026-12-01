@@ -23,10 +23,13 @@ The list is exact. Nothing is guessed or repaired into a music command:
 `next song twice` and `play song` press no button and start no timer.
 
 A phrase from the table may be asked for rather than said flat. One opening,
-`can you`, `could you`, `would you`, `will you` or `please` (or `can you
-please`), and a trailing `for me`, are set aside before the table is checked:
-`can you play music?`, `please skip` and `could you pause the music for me`
-are music commands. What is left must still be a whole phrase from the table:
+`can you`, `could you`, `would you`, `will you` or `please`, and a trailing
+`for me`, are set aside before the table is checked. Each of the four `you`
+openings may be followed by an optional `please`: `can you please`, `could you
+please`, `would you please` and `will you please` all work. `can you play
+music?`, `please skip`, `could you pause the music for me` and `would you
+please skip` are music commands. Only one opening is set aside, so `please
+please play music` is not. What is left must still be a whole phrase from the table:
 `can you play jazz` and `can you play music tomorrow` are not.
 
 Wording that is not on the list is treated like any other speech. If online
