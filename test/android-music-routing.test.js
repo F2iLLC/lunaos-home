@@ -12,7 +12,7 @@ test('music phrases after the wake phrase reach Spotify only, and never a timer 
   const run = (name, args) => execFileSync(tool(name), args, { windowsHide: true, timeout: 30_000, encoding: 'utf8', stdio: 'pipe' });
   // Only classes that need no Android framework: the parser, the delivery plan and the existing routing they must not disturb.
   const classes = ['TimerPhrase', 'TimerCommand', 'QuestionPolicy', 'WakeSession', 'MusicCommand', 'MusicControl', 'MusicCommandTest'];
-  run('javac', ['-d', output, ...classes.map(name => `scripts/android-offline-voice-probe/${name}.java`), 'test/fixtures/MusicRoutingProbe.java']);
+  run('javac', ['-encoding', 'UTF-8', '-d', output, ...classes.map(name => `scripts/android-offline-voice-probe/${name}.java`), 'test/fixtures/MusicRoutingProbe.java']);
   for (const name of ['MusicCommandTest', 'MusicRoutingProbe']) {
     assert.match(run('java', ['-cp', output, `io.github.f2illc.lunaos.home.voiceprobe.${name}`]), /checks passed/);
   }

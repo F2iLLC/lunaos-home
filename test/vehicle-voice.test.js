@@ -8,7 +8,7 @@ import { voiceKey, sha256, greetingTexts, readVoicePack } from '../scripts/vehic
 
 test('production cached voice reader validates exact voice/text, all periods, PCM integrity and preserves the lead-in', async t => {
   const root = await mkdtemp(join(tmpdir(), 'home-voice-cache-')); t.after(() => rm(root, { recursive: true, force: true }));
-  execFileSync('javac', ['-d', root, ...['VehicleVoiceCache', 'VehicleLeadIn', 'VehicleGreetings'].map(name => `scripts/android/vehicle/${name}.java`), 'test/java/VehicleVoiceCacheTest.java'], { windowsHide: true });
+  execFileSync('javac', ['-encoding', 'UTF-8', '-d', root, ...['VehicleVoiceCache', 'VehicleLeadIn', 'VehicleGreetings'].map(name => `scripts/android/vehicle/${name}.java`), 'test/java/VehicleVoiceCacheTest.java'], { windowsHide: true });
   const result = execFileSync('java', ['-cp', root, 'io.github.f2illc.lunaos.home.vehicle.VehicleVoiceCacheTest', root, voiceKey('abcdefghijklmnopqrst', greetingTexts('Example')[0])], { windowsHide: true, encoding: 'utf8' });
   assert.match(result, /passed/);
 });

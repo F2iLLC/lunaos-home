@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process';
 test('simulated passenger inputs use production Java greeting, trip and playback policies', async t => {
   const directory = await mkdtemp(join(tmpdir(), 'home-passengers-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
-  execFileSync('javac', ['-d', directory,
+  execFileSync('javac', ['-encoding', 'UTF-8', '-d', directory,
     ...['VehiclePassengers', 'VehicleGreetings', 'VehicleTrip', 'VehiclePlaybackGate'].map(n => `scripts/android/vehicle/${n}.java`),
     'test/java/VehiclePassengersTest.java'], { windowsHide: true });
   for (const scenario of ['driver', 'one', 'multiple', 'unknown', 'partial-negative', 'conflict', 'stale',

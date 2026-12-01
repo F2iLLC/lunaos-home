@@ -11,7 +11,7 @@ try { execFileSync(tool('javac'), ['-version'], { stdio: 'pipe', windowsHide: tr
 test('actual Java draft state requires readback after conflict, unknown, End and restart', { skip: !jdk && 'JDK unavailable; no Java state execution claimed' }, async t => {
   const output = await mkdtemp(path.join(tmpdir(), 'home-edit-state-'));
   t.after(() => rm(output, { recursive: true, force: true }));
-  execFileSync(tool('javac'), ['-d', output, 'scripts/android-direct-tls-probe/VersionedEditState.java', 'test/fixtures/VersionedEditStateProbe.java'], { stdio: 'pipe', windowsHide: true, timeout: 30_000 });
+  execFileSync(tool('javac'), ['-encoding', 'UTF-8', '-d', output, 'scripts/android-direct-tls-probe/VersionedEditState.java', 'test/fixtures/VersionedEditStateProbe.java'], { stdio: 'pipe', windowsHide: true, timeout: 30_000 });
   const result = execFileSync(tool('java'), ['-cp', output, 'io.github.f2illc.lunaos.directtlsprobe.VersionedEditStateProbe'], { encoding: 'utf8', windowsHide: true, timeout: 10_000 });
   assert.match(result, /^PASS:/);
 });

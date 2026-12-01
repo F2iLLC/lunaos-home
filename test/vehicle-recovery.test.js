@@ -10,7 +10,7 @@ test('production Android conversation client recovers read-only work without res
   t.after(() => rm(directory, { recursive: true, force: true }));
   const root = 'test/java/conversation';
   const files = (await readdir(root, { recursive: true })).filter(file => file.endsWith('.java')).map(file => join(root, file));
-  execFileSync('javac', ['-d', directory, 'scripts/android-direct-tls-probe/VehicleConversationClient.java', ...files], { windowsHide: true });
+  execFileSync('javac', ['-encoding', 'UTF-8', '-d', directory, 'scripts/android-direct-tls-probe/VehicleConversationClient.java', ...files], { windowsHide: true });
   const result = execFileSync('java', ['-cp', directory, 'io.github.f2illc.lunaos.directtlsprobe.ConversationRecoveryTest'], { windowsHide: true, encoding: 'utf8', timeout: 30_000 });
   assert.match(result, /Conversation recovery passed/);
 });

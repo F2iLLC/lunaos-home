@@ -134,7 +134,7 @@ test('bundled offline replies sequence exact clips, release playback, and recove
     sources.push(path);
   }
   const tool = name => process.env.JAVA_HOME ? join(process.env.JAVA_HOME, 'bin', name + (process.platform === 'win32' ? '.exe' : '')) : name;
-  execFileSync(tool('javac'), ['-d', output, ...sources], { windowsHide: true, timeout: 30_000, stdio: 'pipe' });
+  execFileSync(tool('javac'), ['-encoding', 'UTF-8', '-d', output, ...sources], { windowsHide: true, timeout: 30_000, stdio: 'pipe' });
   const result = execFileSync(tool('java'), ['-cp', output, 'io.github.f2illc.lunaos.home.voiceprobe.ReplyProbe'], { windowsHide: true, timeout: 30_000, encoding: 'utf8' });
   assert.match(result, /Offline reply checks passed/);
 });

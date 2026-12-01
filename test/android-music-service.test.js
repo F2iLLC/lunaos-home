@@ -37,6 +37,6 @@ test('the wake service keeps listening after a music result and leaves a not-sen
   sources.push('test/fixtures/MusicServiceProbe.java');
   const tool = name => process.env.JAVA_HOME ? join(process.env.JAVA_HOME, 'bin', name + (process.platform === 'win32' ? '.exe' : '')) : name;
   const run = (name, args) => execFileSync(tool(name), args, { windowsHide: true, timeout: 60_000, encoding: 'utf8', stdio: 'pipe' });
-  run('javac', ['-d', output, ...sources]);
+  run('javac', ['-encoding', 'UTF-8', '-d', output, ...sources]);
   assert.match(run('java', ['-cp', output, 'io.github.f2illc.lunaos.home.voiceprobe.MusicServiceProbe']), /Music service checks passed/);
 });

@@ -103,6 +103,6 @@ test('Home turns a Mac-recognized music phrase into a key for Spotify, only afte
   sources.push('test/fixtures/HomeMusicProbe.java');
   const tool = name => process.env.JAVA_HOME ? join(process.env.JAVA_HOME, 'bin', name + (process.platform === 'win32' ? '.exe' : '')) : name;
   const run = (name, args) => execFileSync(tool(name), args, { windowsHide: true, timeout: 120_000, encoding: 'utf8', stdio: 'pipe' });
-  run('javac', ['-d', output, ...sources]);
+  run('javac', ['-encoding', 'UTF-8', '-d', output, ...sources]);
   assert.match(run('java', ['-cp', output, 'io.github.f2illc.lunaos.home.voiceprobe.HomeMusicProbe']), /Home music checks passed/);
 });

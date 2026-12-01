@@ -95,21 +95,21 @@ test('real paired TLS reports vehicle events without granting any vault access',
 
 test('production phone trip state machine runs on the JVM', async t => {
   const directory = await mkdtemp(join(tmpdir(), 'home-vehicle-test-')); t.after(() => rm(directory, { recursive: true, force: true }));
-  execFileSync('javac', ['-d', directory, 'scripts/android/vehicle/VehicleTrip.java', 'test/java/VehicleTripTest.java'], { windowsHide: true });
+  execFileSync('javac', ['-encoding', 'UTF-8', '-d', directory, 'scripts/android/vehicle/VehicleTrip.java', 'test/java/VehicleTripTest.java'], { windowsHide: true });
   const result = execFileSync('java', ['-cp', directory, 'io.github.f2illc.lunaos.home.vehicle.VehicleTripTest'], { windowsHide: true, encoding: 'utf8' });
   assert.match(result, /passed/);
 });
 
 test('greetings retain four-second lead-in while replies preserve unpadded audio and first speech samples', async t => {
   const directory = await mkdtemp(join(tmpdir(), 'home-vehicle-audio-')); t.after(() => rm(directory, { recursive: true, force: true }));
-  execFileSync('javac', ['-d', directory, 'scripts/android/vehicle/VehicleLeadIn.java', 'test/java/VehicleLeadInTest.java'], { windowsHide: true });
+  execFileSync('javac', ['-encoding', 'UTF-8', '-d', directory, 'scripts/android/vehicle/VehicleLeadIn.java', 'test/java/VehicleLeadInTest.java'], { windowsHide: true });
   const result = execFileSync('java', ['-cp', directory, 'io.github.f2illc.lunaos.home.vehicle.VehicleLeadInTest'], { windowsHide: true, encoding: 'utf8' });
   assert.match(result, /passed/);
 });
 
 test('all twelve greetings match across phone/backend and never repeat on consecutive trips', async t => {
   const directory = await mkdtemp(join(tmpdir(), 'home-vehicle-greetings-')); t.after(() => rm(directory, { recursive: true, force: true }));
-  execFileSync('javac', ['-d', directory, 'scripts/android/vehicle/VehicleGreetings.java', 'test/java/VehicleGreetingsTest.java'], { windowsHide: true });
+  execFileSync('javac', ['-encoding', 'UTF-8', '-d', directory, 'scripts/android/vehicle/VehicleGreetings.java', 'test/java/VehicleGreetingsTest.java'], { windowsHide: true });
   const catalog = Object.values(vehicleGreetings).flat();
   assert.equal(new Set(catalog).size, 12);
   const examples = ['morning', 'afternoon', 'evening'].flatMap(period => catalog.map(line => line.replace('{period}', period)));
@@ -119,7 +119,7 @@ test('all twelve greetings match across phone/backend and never repeat on consec
 
 test('route changes during async seek cannot authorize unmuting or survive cancellation', async t => {
   const directory = await mkdtemp(join(tmpdir(), 'home-vehicle-route-')); t.after(() => rm(directory, { recursive: true, force: true }));
-  execFileSync('javac', ['-d', directory, 'scripts/android/vehicle/VehiclePlaybackGate.java', 'test/java/VehiclePlaybackGateTest.java'], { windowsHide: true });
+  execFileSync('javac', ['-encoding', 'UTF-8', '-d', directory, 'scripts/android/vehicle/VehiclePlaybackGate.java', 'test/java/VehiclePlaybackGateTest.java'], { windowsHide: true });
   const result = execFileSync('java', ['-cp', directory, 'io.github.f2illc.lunaos.home.vehicle.VehiclePlaybackGateTest'], { windowsHide: true, encoding: 'utf8' });
   assert.match(result, /passed/);
 });
