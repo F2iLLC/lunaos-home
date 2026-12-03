@@ -203,7 +203,7 @@ test('native timers and wake service preserve identity, cancellation and listeni
     'test/fixtures/NativeTimerProbe.java',
     'test/fixtures/WakeServiceProbe.java');
   const tool = name => process.env.JAVA_HOME ? join(process.env.JAVA_HOME, 'bin', name + (process.platform === 'win32' ? '.exe' : '')) : name;
-  execFileSync(tool('javac'), ['-d', output, ...sources], { windowsHide: true, timeout: 30_000, stdio: 'pipe' });
+  execFileSync(tool('javac'), ['-encoding', 'UTF-8', '-d', output, ...sources], { windowsHide: true, timeout: 30_000, stdio: 'pipe' });
   const result = execFileSync(tool('java'), ['-cp', output, 'io.github.f2illc.lunaos.home.voiceprobe.WakeServiceProbe'], { windowsHide: true, timeout: 30_000, encoding: 'utf8' });
   assert.match(result, /Wake service lifecycle checks passed/);
   const timer = execFileSync(tool('java'), ['-cp', output, 'io.github.f2illc.lunaos.home.voiceprobe.NativeTimerProbe'], {windowsHide:true,timeout:30000,encoding:'utf8'});

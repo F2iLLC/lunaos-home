@@ -6,7 +6,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 
-test('offline voice pack requires every exact prompt and rejects tampering and malformed WAVs', async t => {
+const powershell = process.platform==='win32'?'pwsh.exe':'pwsh';
+let hasPowershell = true;
+try { execFileSync(powershell, ['-NoProfile','-Command','exit 0'], {windowsHide:true,stdio:'pipe',timeout:30000}); } catch { hasPowershell = false; }
+
+test('offline voice pack requires every exact prompt and rejects tampering and malformed WAVs', { skip: !hasPowershell && 'PowerShell unavailable; the reply pack copy script was not run' }, async t => {
   const root = await mkdtemp(join(tmpdir(), 'home-reply-pack-'));
   t.after(() => rm(root, {recursive:true,force:true}));
   const input = join(root,'input'); await mkdir(input);
@@ -22,7 +26,7 @@ test('offline voice pack requires every exact prompt and rejects tampering and m
   const save = () => writeFile(join(input,'pack.json'),JSON.stringify(pack));
   await save();
   let sequence=0;
-  const copy = () => execFileSync(process.platform==='win32'?'pwsh.exe':'pwsh',
+  const copy = () => execFileSync(powershell,
     ['-NoProfile','-File','scripts/android-offline-voice-probe/copy-reply-prompts.ps1','-InputDirectory',input,'-OutputDirectory',join(root,'output-'+sequence++)],
     {windowsHide:true,stdio:'pipe',timeout:30000});
   assert.match(copy().toString(),new RegExp(prompts.length + ' offline ElevenLabs replies'));

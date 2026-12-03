@@ -12,7 +12,20 @@ test('local plugin is self-contained after cache relocation and preserves existi
   const output = resolve(temp, 'marketplace');
   await assert.rejects(buildChatgptPlugin('relative-path'), /absolute/);
   await assert.rejects(buildChatgptPlugin(resolve('plugin-test-output')), /outside/);
-  const plugin = await buildChatgptPlugin(output);
+  let plugin;
+  try {
+    plugin = await buildChatgptPlugin(output);
+  } catch (error) {
+    // The build installs the plugin runtime with `npm ci --offline`, which needs
+    // the npm cache a root `npm ci` leaves behind. A sandbox that installed
+    // dependencies elsewhere has no cache, so nothing can be claimed there. CI
+    // always has the cache, so the same error stays a failure in CI.
+    if (!process.env.CI && /ENOTCACHED/.test(String(error?.stderr))) {
+      t.skip('npm cache unavailable offline; the plugin build was not run');
+      return;
+    }
+    throw error;
+  }
   await writeFile(resolve(output, 'keep.txt'), 'existing destination');
   await assert.rejects(buildChatgptPlugin(output), { code: 'EEXIST' });
   assert.equal(await readFile(resolve(output, 'keep.txt'), 'utf8'), 'existing destination');

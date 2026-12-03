@@ -23,6 +23,6 @@ test('the on-device recognizer path routes music only for wake listening and onl
   sources.push('test/fixtures/OfflineMusicProbe.java');
   const tool = name => process.env.JAVA_HOME ? join(process.env.JAVA_HOME, 'bin', name + (process.platform === 'win32' ? '.exe' : '')) : name;
   const run = (name, args) => execFileSync(tool(name), args, { windowsHide: true, timeout: 120_000, encoding: 'utf8', stdio: 'pipe' });
-  run('javac', ['-d', output, ...sources]);
+  run('javac', ['-encoding', 'UTF-8', '-d', output, ...sources]);
   assert.match(run('java', ['-cp', output, 'io.github.f2illc.lunaos.home.voiceprobe.OfflineMusicProbe']), /Offline music checks passed/);
 });
