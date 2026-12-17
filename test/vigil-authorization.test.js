@@ -106,5 +106,9 @@ test('Vigil privileges and forwarded secrets remain behind successful authorizat
   assert.match(prefix, /permissions:\n      pull-requests: read/);
   assert.match(privileged, /needs: authorize\n    if: needs\.authorize\.outputs\.allowed == 'true' && vars\.VIGIL_SKIP != 'true'/);
   assert.doesNotMatch(workflow, /secrets: inherit/);
-  assert.deepEqual([...workflow.matchAll(/secrets\.(\w+)/g)].map(match => match[1]), ['OPENAI_API_KEY', 'VIGIL_REVIEW_TOKEN']);
+  // Claude reviews are keyless (Anthropic workload identity federation), so the
+  // only forwarded secret is the review token and the OIDC grant sits in the
+  // authorized job alone.
+  assert.match(privileged, /^      id-token: write\b/m);
+  assert.deepEqual([...workflow.matchAll(/secrets\.(\w+)/g)].map(match => match[1]), ['VIGIL_REVIEW_TOKEN']);
 });
