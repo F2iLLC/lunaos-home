@@ -65,7 +65,7 @@ jobs:
       pull-requests: write
       issues: write
       id-token: write # Anthropic workload identity federation (keyless Claude reviews)
-    uses: F2iLLC/vigil/.github/workflows/reusable-vigil.yml@bb51692b707fedd2f39cc4c26884950649523f87
+    uses: F2iLLC/vigil/.github/workflows/reusable-vigil.yml@c288a971a0d75186554d2e7a78aab15044e53202
     with:
       model: claude-sonnet-5-5
       runner-json: '["ubuntu-latest"]'
